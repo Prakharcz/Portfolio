@@ -21,7 +21,8 @@ export default function Contact() {
     e.preventDefault();
     setStatus('loading');
     try {
-      await axios.post('http://localhost:5000/api/contact', form);
+      const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+      await axios.post(`${apiUrl}/api/contact`, form);
       setStatus('success');
       setForm({ name: '', email: '', message: '' });
     } catch {
@@ -131,6 +132,8 @@ export default function Contact() {
                   placeholder="Your name"
                   value={form.name}
                   onChange={handleChange}
+                  maxLength={120}
+                  autoComplete="name"
                   required
                   className={theme}
                 />
@@ -144,6 +147,8 @@ export default function Contact() {
                   placeholder="your@email.com"
                   value={form.email}
                   onChange={handleChange}
+                  maxLength={254}
+                  autoComplete="email"
                   required
                   className={theme}
                 />
@@ -159,6 +164,7 @@ export default function Contact() {
                 placeholder="Your message..."
                 value={form.message}
                 onChange={handleChange}
+                maxLength={5000}
                 required
                 className={theme}
               />

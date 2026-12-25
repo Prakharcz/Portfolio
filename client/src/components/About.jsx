@@ -54,41 +54,6 @@ export default function About() {
               engineering spectrum.
             </p>
 
-            <div className="about-education">
-              {education.map((edu, i) => (
-                <div key={i} className={`education-row ${i === 0 || i === 1 || i === 2 ? '' : 'education-row--single'}`}>
-                  <div className={`edu-card ${theme}`}>
-                    <GraduationCap size={20} style={{ color: 'var(--accent)' }} />
-                    <div>
-                      <h4>{edu.degree}</h4>
-                      <p>{edu.institution} · {edu.year}</p>
-                      <small>{edu.description}</small>
-                    </div>
-                  </div>
-                  {i === 0 && (
-                    <img
-                      className="education-image"
-                      src={hbtuCampus}
-                      alt="Harcourt Butler Technical University campus"
-                    />
-                  )}
-                  {i === 2 && (
-                    <img
-                      className="education-image"
-                      src={policeModernSchool}
-                      alt="Police Modern School campus"
-                    />
-                  )}
-                  {i === 1 && (
-                    <img
-                      className="education-image"
-                      src={airForceSchool}
-                      alt="Air Force School Manauri campus"
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           <motion.div
@@ -120,6 +85,43 @@ export default function About() {
               <p>Curious & driven</p>
             </motion.div>
           </motion.div>
+        </div>
+
+        <div className="about-education">
+          <h3 className="education-heading">Education</h3>
+          {education.map((edu, i) => (
+            <div key={i} className="education-row">
+              <div className={`edu-card ${theme}`}>
+                <GraduationCap size={20} style={{ color: 'var(--accent)' }} />
+                <div>
+                  <h4>{edu.degree}</h4>
+                  <p>{edu.institution} · {edu.year}</p>
+                  <small>{edu.description}</small>
+                </div>
+              </div>
+              {i === 0 && (
+                <img
+                  className="education-image"
+                  src={hbtuCampus}
+                  alt="Harcourt Butler Technical University campus"
+                />
+              )}
+              {i === 2 && (
+                <img
+                  className="education-image"
+                  src={policeModernSchool}
+                  alt="Police Modern School campus"
+                />
+              )}
+              {i === 1 && (
+                <img
+                  className="education-image"
+                  src={airForceSchool}
+                  alt="Air Force School Manauri campus"
+                />
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>
