@@ -8,6 +8,20 @@
   transition: all 0.3s ease;
 }
 
+.navbar.dark {
+  background: var(--bg-dark);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dark);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar.light {
+  background: var(--bg-light);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
 .navbar.scrolled.dark {
   background: var(--bg-dark);
   backdrop-filter: blur(12px);
