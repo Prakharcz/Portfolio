@@ -6,6 +6,23 @@
   background: rgba(240, 240, 240, 0.3);
 }
 
+.projects-panel {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid;
+  border-radius: 18px;
+}
+
+.projects-panel.dark {
+  background: var(--bg-dark-2);
+  border-color: var(--border-dark);
+}
+
+.projects-panel.light {
+  background: var(--bg-light-2);
+  border-color: var(--border-light);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

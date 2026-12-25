@@ -89,26 +89,28 @@ export default function Experience() {
   return (
     <section id="experience" className={`experience ${theme}`} ref={ref}>
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="section-title">
-            My <span>Experience</span>
-          </h2>
-          <p className="section-subtitle">Workshops and hackathons I have participated in</p>
-        </motion.div>
+        <div className={`experience-panel ${theme}`}>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="section-title">
+              My <span>Experience</span>
+            </h2>
+            <p className="section-subtitle">Workshops and hackathons I have participated in</p>
+          </motion.div>
 
-        <div className="experience-grid">
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={experience.id}
-              experience={experience}
-              image={images[index]}
-              index={index}
-            />
-          ))}
+          <div className="experience-grid">
+            {experiences.map((experience, index) => (
+              <ExperienceCard
+                key={experience.id}
+                experience={experience}
+                image={images[index]}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
