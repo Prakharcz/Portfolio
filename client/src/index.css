@@ -73,6 +73,7 @@ main {
 .panel-viewport > section {
   display: none;
   min-height: 100dvh;
+  padding-bottom: 0;
 }
 
 .panel-viewport.panel-hero > #hero {
