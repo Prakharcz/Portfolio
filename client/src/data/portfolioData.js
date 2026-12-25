@@ -107,13 +107,13 @@ export const education = [
   {
     degree: 'High School',
     institution: 'Air Force School, Manauri',
-    year: 'CBSE · 92.4%',
+    year: '2024 · CBSE · 92.4%',
     description: 'School topper.',
   },
   {
     degree: 'Intermediate',
     institution: 'Police Modern School, 4 BN PAC',
-    year: 'CBSE · 80%',
+    year: '2026 · CBSE · 80%',
     description: 'CBSE senior secondary education.',
   },
 ];
