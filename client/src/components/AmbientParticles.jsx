@@ -23,18 +23,18 @@ const hoverableSelector = [
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const logoTypes = [
-  { type: 'code', label: '</>', accent: '#5bc0eb' },
-  { type: 'data', label: 'DATA', accent: '#a78bfa' },
-  { type: 'binary', label: '0101', accent: '#67d4a7' },
-  { type: 'chip', label: 'AI', accent: '#f6b86b' },
-  { type: 'database', label: 'SQL', accent: '#57b7ff' },
-  { type: 'python', label: 'PY', accent: '#8dd9a8' },
-  { type: 'chart', label: 'ML', accent: '#f08c9c' },
-  { type: 'network', label: 'NET', accent: '#8ea7ff' },
-  { type: 'neural', label: 'NN', accent: '#d79cff' },
-  { type: 'git', label: 'GIT', accent: '#ff9e73' },
-  { type: 'cloud', label: 'API', accent: '#79c9c3' },
-  { type: 'stats', label: 'DS', accent: '#ffd166' },
+  { type: 'code', label: '</>' },
+  { type: 'data', label: 'DATA' },
+  { type: 'binary', label: '0101' },
+  { type: 'chip', label: 'AI' },
+  { type: 'database', label: 'SQL' },
+  { type: 'python', label: 'PY' },
+  { type: 'chart', label: 'ML' },
+  { type: 'network', label: 'NET' },
+  { type: 'neural', label: 'NN' },
+  { type: 'git', label: 'GIT' },
+  { type: 'cloud', label: 'API' },
+  { type: 'stats', label: 'DS' },
 ];
 
 export default function AmbientParticles() {
@@ -107,13 +107,14 @@ export default function AmbientParticles() {
         };
       });
 
-      const particleCount = clamp(Math.round((width * height) / 42000), 18, 42);
+      const particleCount = clamp(Math.round((width * height) / 20000), 36, 76);
       particles = Array.from({ length: particleCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.09,
         vy: (Math.random() - 0.5) * 0.08,
         radius: 1.2 + Math.random() * 1.8,
+        influence: 0,
       }));
     };
 
@@ -151,11 +152,6 @@ export default function AmbientParticles() {
       if (!pointer.active && !selectionRange) setHoveredElement(null);
     };
 
-    const hexToRgb = (hex) => {
-      const value = hex.replace('#', '');
-      return `${parseInt(value.slice(0, 2), 16)}, ${parseInt(value.slice(2, 4), 16)}, ${parseInt(value.slice(4, 6), 16)}`;
-    };
-
     const roundedRect = (x, y, logoWidth, logoHeight, radius) => {
       context.beginPath();
       context.moveTo(x + radius, y);
@@ -186,12 +182,11 @@ export default function AmbientParticles() {
       context.stroke();
     };
 
-    const drawLogo = (logo, time, isLight) => {
+    const drawLogo = (logo, time, isLight, accentRgb) => {
       const floatY = reducedMotion ? 0 : Math.sin(time * 0.00055 + logo.phase) * 8;
       const x = logo.x;
       const y = logo.y + floatY;
       const size = logo.size;
-      const accentRgb = hexToRgb(logo.accent);
       const pulse = reducedMotion ? 1 : 0.96 + Math.sin(time * 0.001 + logo.phase) * 0.04;
 
       context.save();
@@ -311,9 +306,27 @@ export default function AmbientParticles() {
 
     const drawFrame = (time) => {
       const isLight = document.body.classList.contains('light');
+      const accentRgb = getComputedStyle(document.documentElement)
+        .getPropertyValue(isLight ? '--accent-dark-rgb' : '--accent-rgb')
+        .trim() || '245, 197, 24';
       context.clearRect(0, 0, width, height);
 
       particles.forEach((particle) => {
+        particle.influence = 0;
+        if (pointer.active && !reducedMotion) {
+          const dx = pointer.x - particle.x;
+          const dy = pointer.y - particle.y;
+          const distance = Math.hypot(dx, dy);
+          const influenceRadius = 240;
+          if (distance > 0 && distance < influenceRadius) {
+            const strength = 1 - distance / influenceRadius;
+            particle.influence = strength;
+            particle.vx += (dx / distance) * strength * 0.012;
+            particle.vy += (dy / distance) * strength * 0.012;
+            particle.vx *= 0.992;
+            particle.vy *= 0.992;
+          }
+        }
         if (!reducedMotion) {
           particle.x += particle.vx;
           particle.y += particle.vy;
@@ -339,9 +352,7 @@ export default function AmbientParticles() {
             context.beginPath();
             context.moveTo(particles[i].x, particles[i].y);
             context.lineTo(particles[j].x, particles[j].y);
-            context.strokeStyle = isLight
-              ? `rgba(47, 122, 170, ${0.08 + fade * 0.12})`
-              : `rgba(161, 210, 255, ${0.08 + fade * 0.12})`;
+            context.strokeStyle = `rgba(${accentRgb}, ${0.08 + fade * 0.14})`;
             context.lineWidth = 0.75;
             context.stroke();
             degrees[i] += 1;
@@ -353,10 +364,11 @@ export default function AmbientParticles() {
       particles.forEach((particle) => {
         context.beginPath();
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        context.fillStyle = isLight
-          ? 'rgba(47, 122, 170, 0.22)'
-          : 'rgba(161, 210, 255, 0.18)';
+        context.fillStyle = `rgba(${accentRgb}, ${0.16 + particle.influence * 0.44})`;
+        context.shadowBlur = particle.influence * 8;
+        context.shadowColor = `rgba(${accentRgb}, 0.55)`;
         context.fill();
+        context.shadowBlur = 0;
       });
 
       logos.forEach((logo) => {
@@ -369,10 +381,23 @@ export default function AmbientParticles() {
           logo.x = clamp(logo.x, logo.size * 0.7, width - logo.size * 0.7);
           logo.y = clamp(logo.y, logo.size * 0.7, height - logo.size * 0.7);
         }
-        drawLogo(logo, time, isLight);
+        drawLogo(logo, time, isLight, accentRgb);
       });
 
       if (pointer.active) {
+        const nearbyParticles = particles
+          .filter((particle) => particle.influence > 0)
+          .sort((first, second) => second.influence - first.influence)
+          .slice(0, 24);
+        nearbyParticles.forEach((particle) => {
+          context.beginPath();
+          context.moveTo(pointer.x, pointer.y);
+          context.lineTo(particle.x, particle.y);
+          context.strokeStyle = `rgba(${accentRgb}, ${0.08 + particle.influence * 0.22})`;
+          context.lineWidth = 0.8 + particle.influence * 0.6;
+          context.stroke();
+        });
+
         const nearLogos = logos.filter((logo) => (
           Math.hypot(logo.x - pointer.x, logo.y - pointer.y) < 180
         ));
@@ -380,7 +405,7 @@ export default function AmbientParticles() {
           context.beginPath();
           context.moveTo(pointer.x, pointer.y);
           context.lineTo(logo.x, logo.y);
-          context.strokeStyle = `rgba(${hexToRgb(logo.accent)}, 0.12)`;
+          context.strokeStyle = `rgba(${accentRgb}, 0.16)`;
           context.lineWidth = 1;
           context.setLineDash([3, 7]);
           context.stroke();
