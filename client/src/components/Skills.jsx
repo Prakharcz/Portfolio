@@ -1,8 +1,53 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { FaCode, FaDatabase } from 'react-icons/fa';
+import {
+  SiPython,
+  SiCplusplus,
+  SiJavascript,
+  SiR,
+  SiNumpy,
+  SiPandas,
+  SiPlotly,
+  SiScikitlearn,
+  SiJupyter,
+  SiReact,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiHtml5,
+  SiCss,
+  SiGit,
+  SiGithub,
+  SiLinux,
+  SiLatex,
+} from 'react-icons/si';
 import { skills } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import './Skills.css';
+
+const skillIcons = {
+  Python: [SiPython],
+  'C++': [SiCplusplus],
+  JavaScript: [SiJavascript],
+  SQL: [FaDatabase],
+  R: [SiR],
+  NumPy: [SiNumpy],
+  Pandas: [SiPandas],
+  Matplotlib: [SiPlotly],
+  'Scikit-learn': [SiScikitlearn],
+  Jupyter: [SiJupyter],
+  React: [SiReact],
+  'Node.js': [SiNodedotjs],
+  Express: [SiExpress],
+  MongoDB: [SiMongodb],
+  'HTML/CSS': [SiHtml5, SiCss],
+  Git: [SiGit],
+  GitHub: [SiGithub],
+  'VS Code': [FaCode],
+  Linux: [SiLinux],
+  LaTeX: [SiLatex],
+};
 
 export default function Skills() {
   const { theme } = useTheme();
@@ -36,15 +81,20 @@ export default function Skills() {
                 <span className="category-dot" />
                 {group.category}
               </h3>
-              <div className="skill-tags">
+              <div className="skill-list">
                 {group.items.map((item, ii) => (
                   <motion.span
                     key={ii}
-                    className={`skill-tag ${theme}`}
-                    whileHover={{ scale: 1.08, y: -2 }}
+                    className={`skill-item ${theme}`}
+                    whileHover={{ x: 4 }}
                     transition={{ type: 'spring', stiffness: 400 }}
                   >
-                    {item}
+                    <span className="skill-icon" aria-hidden="true">
+                      {(skillIcons[item] || [FaCode]).map((Icon, iconIndex) => (
+                        <Icon key={iconIndex} size={20} />
+                      ))}
+                    </span>
+                    <span>{item}</span>
                   </motion.span>
                 ))}
               </div>

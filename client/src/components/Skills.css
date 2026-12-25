@@ -56,29 +56,51 @@
   gap: 0.6rem;
 }
 
-.skill-tag {
-  font-size: 0.85rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 100px;
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 42px;
+  font-size: 0.88rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
   font-weight: 500;
   cursor: default;
   border: 1px solid;
   transition: all 0.2s;
 }
 
-.skill-tag.dark {
+.skill-item.dark {
   background: var(--bg-dark-3);
   border-color: var(--border-dark);
   color: var(--text-dark-primary);
 }
 
-.skill-tag.light {
+.skill-item.light {
   background: var(--bg-light-3);
   border-color: var(--border-light);
   color: var(--text-light-primary);
 }
 
-.skill-tag:hover {
+.skill-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.skill-item:hover {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
 }
