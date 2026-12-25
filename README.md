@@ -42,22 +42,9 @@ npm run dev
 App opens at http://localhost:5173
 For a deployed site, set `VITE_API_URL` to the backend URL and set `CLIENT_URL` on the backend to the frontend origin.
 
-## Deploy to Vercel
+## Deployed to Vercel
 
-Deploy this repository as two Vercel projects so the frontend and API each get a stable production URL. No custom build configuration is needed; Vercel detects Vite in `client` and Express in `server`.
-
-1. Import `Prakharcz/Portfolio` into Vercel and set the project's **Root Directory** to `client`. Deploy it as the frontend.
-2. Create another Vercel project from the same GitHub repository and set its **Root Directory** to `server`. Deploy it as the backend.
-3. In the backend project's **Settings → Environment Variables**, add:
-   - `GMAIL_USER` — the Gmail account used to send contact messages
-   - `GMAIL_APP_PASSWORD` — its Google App Password (keep this secret)
-   - `CONTACT_TO_EMAIL` — `porwalp900@gmail.com`
-   - `CLIENT_URL` — the frontend's production origin, for example `https://your-portfolio.vercel.app` (no path)
-   - `MONGO_URI` — optional; only needed to also save messages in MongoDB
-4. In the frontend project's **Settings → Environment Variables**, set `VITE_API_URL` to the backend's production origin, for example `https://your-portfolio-api.vercel.app` (no trailing slash).
-5. Redeploy both projects after changing environment variables.
-
-Use the **Production** domains shown on each Vercel project as the permanent frontend and API startpoints. Set the project domains to memorable names if available. Future pushes to the connected GitHub branch will trigger deployments. The Gmail app password must be entered in Vercel's backend environment settings; never put it in the frontend or commit it to the repository.
+- link = https://portfolio-gray-xi-dqkj25grj4.vercel.app/
 
 ## Customise
 Edit `client/src/data/portfolioData.js` to update:
