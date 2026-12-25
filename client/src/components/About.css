@@ -37,10 +37,7 @@
 }
 
 .education-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
-  gap: 1rem;
-  align-items: stretch;
+  width: 100%;
 }
 
 .education-image {
@@ -54,6 +51,7 @@
 
 .education-image-link {
   display: block;
+  min-width: 0;
 }
 
 .about.light .education-image {
@@ -61,12 +59,20 @@
 }
 
 .edu-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
   gap: 0.75rem;
   align-items: flex-start;
   padding: 0.9rem;
   border-radius: 10px;
   border: 1px solid;
+}
+
+.edu-card-content {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  min-width: 0;
 }
 
 .edu-card.dark {
@@ -164,6 +170,10 @@
   }
 
   .education-row {
+    width: 100%;
+  }
+
+  .edu-card {
     grid-template-columns: 1fr;
   }
 

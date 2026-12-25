@@ -27,6 +27,27 @@ const educationLinks = {
   'Police Modern School, 4 BN PAC': policeModernSchoolUrl,
 };
 
+const educationInstitutions = [
+  {
+    institution: 'Harcourt Butler Technical University',
+    url: universityUrl,
+    image: hbtuCampus,
+    alt: 'Harcourt Butler Technical University campus',
+  },
+  {
+    institution: 'Air Force School, Manauri',
+    url: airForceSchoolUrl,
+    image: airForceSchool,
+    alt: 'Air Force School Manauri campus',
+  },
+  {
+    institution: 'Police Modern School, 4 BN PAC',
+    url: policeModernSchoolUrl,
+    image: policeModernSchool,
+    alt: 'Police Modern School campus',
+  },
+];
+
 export default function About() {
   const { theme } = useTheme();
   const ref = useRef(null);
@@ -108,66 +129,41 @@ export default function About() {
           {education.map((edu, i) => (
             <div key={i} className="education-row">
               <div className={`edu-card ${theme}`}>
-                <GraduationCap size={20} style={{ color: 'var(--accent)' }} />
-                <div>
-                  <h4>{edu.degree}</h4>
-                  <p>
-                    {educationLinks[edu.institution] ? (
-                      <a className="university-link" href={educationLinks[edu.institution]} target="_blank" rel="noopener noreferrer">
-                        {edu.institution}
-                      </a>
-                    ) : edu.institution}
-                    {' · '}
-                    {edu.year}
-                  </p>
-                  <small>{edu.description}</small>
+                <div className="edu-card-content">
+                  <GraduationCap size={20} style={{ color: 'var(--accent)' }} />
+                  <div>
+                    <h4>{edu.degree}</h4>
+                    <p>
+                      {educationLinks[edu.institution] ? (
+                        <a className="university-link" href={educationLinks[edu.institution]} target="_blank" rel="noopener noreferrer">
+                          {edu.institution}
+                        </a>
+                      ) : edu.institution}
+                      {' · '}
+                      {edu.year}
+                    </p>
+                    <small>{edu.description}</small>
+                  </div>
                 </div>
+                {educationInstitutions
+                  .filter((institution) => institution.institution === edu.institution)
+                  .map((institution) => (
+                    <a
+                      key={institution.institution}
+                      className="education-image-link"
+                      href={institution.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={institution.institution}
+                    >
+                      <img
+                        className="education-image"
+                        src={institution.image}
+                        alt={institution.alt}
+                      />
+                    </a>
+                  ))}
               </div>
-              {i === 0 && (
-                <a
-                  className="education-image-link"
-                  href={universityUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Harcourt Butler Technical University"
-                >
-                  <img
-                    className="education-image"
-                    src={hbtuCampus}
-                    alt="Harcourt Butler Technical University campus"
-                  />
-                </a>
-              )}
-              {i === 2 && (
-                <a
-                  className="education-image-link"
-                  href={policeModernSchoolUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Police Modern School, 4 BN PAC"
-                >
-                  <img
-                    className="education-image"
-                    src={policeModernSchool}
-                    alt="Police Modern School campus"
-                  />
-                </a>
-              )}
-              {i === 1 && (
-                <a
-                  className="education-image-link"
-                  href={airForceSchoolUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Air Force School Manauri"
-                >
-                  <img
-                    className="education-image"
-                    src={airForceSchool}
-                    alt="Air Force School Manauri campus"
-                  />
-                </a>
-              )}
             </div>
           ))}
         </div>
