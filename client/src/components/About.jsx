@@ -10,7 +10,7 @@ import airForceSchool from '../assets/air-force-school-manauri.png';
 import './About.css';
 
 const highlights = [
-  { icon: <GraduationCap size={24} />, label: 'Education', value: 'BS-MS Maths & DS' },
+  { icon: <GraduationCap size={24} />, label: 'Education', value: 'BS-MS Mathematics and Data Science' },
   { icon: <BarChart3 size={24} />, label: 'Focus', value: 'Data Science & ML' },
   { icon: <Code2 size={24} />, label: 'Stack', value: 'Python, C++, MERN' },
 ];

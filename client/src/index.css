@@ -52,6 +52,7 @@ body.light {
 main {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
 }
 
 a {
@@ -100,6 +101,7 @@ main > section,
 
 .footer {
   z-index: 1;
+  overflow-x: clip;
 }
 
 main > section::before,
