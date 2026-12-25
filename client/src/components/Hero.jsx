@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
-import { Mail, ArrowDown } from 'lucide-react';
+import { Mail, ArrowDown, GraduationCap } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { personalInfo, universityUrl } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
@@ -112,7 +112,7 @@ export default function Hero() {
             animate="visible"
             custom={3}
           >
-            📍{' '}
+            <GraduationCap className="hero-university-icon" aria-hidden="true" />{' '}
             <a className="university-link" href={universityUrl} target="_blank" rel="noopener noreferrer">
               {personalInfo.university}
             </a>

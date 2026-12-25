@@ -125,6 +125,13 @@
   margin-top: 0.2rem;
 }
 
+.hero-university-icon {
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
+  vertical-align: -0.125em;
+}
+
 .hero-bio {
   max-width: 600px;
   line-height: 1.75;
