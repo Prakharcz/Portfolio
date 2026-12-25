@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { Mail, ArrowDown } from 'lucide-react';
@@ -18,6 +19,55 @@ const fadeUp = {
 
 export default function Hero() {
   const { theme } = useTheme();
+  const profileRef = useRef(null);
+
+  useEffect(() => {
+    const profile = profileRef.current;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!profile || prefersReducedMotion) return undefined;
+
+    const resetPosition = () => {
+      profile.style.setProperty('--repel-x', '0px');
+      profile.style.setProperty('--repel-y', '0px');
+    };
+
+    const moveAwayFromPointer = (event) => {
+      if (event.pointerType === 'touch') {
+        resetPosition();
+        return;
+      }
+
+      const rect = profile.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const centerDistance = Math.hypot(dx, dy);
+      const edgeDistance = centerDistance - Math.min(rect.width, rect.height) / 2;
+      const responseDistance = 180;
+
+      if (edgeDistance <= 0 || edgeDistance >= responseDistance || centerDistance === 0) {
+        resetPosition();
+        return;
+      }
+
+      const movement = 14 * (1 - edgeDistance / responseDistance);
+      profile.style.setProperty('--repel-x', `${(-dx / centerDistance) * movement}px`);
+      profile.style.setProperty('--repel-y', `${(-dy / centerDistance) * movement}px`);
+    };
+
+    const pointerOut = (event) => {
+      if (event.relatedTarget === null) resetPosition();
+    };
+
+    window.addEventListener('pointermove', moveAwayFromPointer, { passive: true });
+    window.addEventListener('pointerout', pointerOut);
+
+    return () => {
+      window.removeEventListener('pointermove', moveAwayFromPointer);
+      window.removeEventListener('pointerout', pointerOut);
+      resetPosition();
+    };
+  }, []);
 
   return (
     <section id="hero" className={`hero ${theme}`}>
@@ -110,13 +160,16 @@ export default function Hero() {
         </div>
 
         <motion.div
+          ref={profileRef}
           className="hero-profile"
           initial={{ opacity: 0, scale: 0.92, x: 30 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease: 'easeOut' }}
         >
-          <div className="hero-profile-ring" />
-          <img src={profileImage} alt={personalInfo.name} />
+          <div className="hero-profile-inner">
+            <div className="hero-profile-ring" />
+            <img src={profileImage} alt={personalInfo.name} />
+          </div>
         </motion.div>
       </div>
 

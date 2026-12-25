@@ -63,6 +63,15 @@
   justify-self: end;
 }
 
+.hero-profile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(var(--repel-x, 0px), var(--repel-y, 0px), 0);
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+
 .hero-profile img {
   position: relative;
   z-index: 1;
