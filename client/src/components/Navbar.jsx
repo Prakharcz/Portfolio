@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-scroll';
 import { Sun, Moon, Menu, X, Pipette } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
@@ -13,17 +12,21 @@ const navLinks = [
   { label: 'Contact', to: 'contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ activePanel, onNavigate }) {
   const { theme, toggleTheme, accentColor, setAccentColor } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const accentInputRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const panel = document.querySelector('.panel-viewport');
+    if (!panel) return undefined;
+
+    const onScroll = () => setScrolled(activePanel !== 'hero' || panel.scrollTop > 50);
+    onScroll();
+    panel.addEventListener('scroll', onScroll, { passive: true });
+    return () => panel.removeEventListener('scroll', onScroll);
+  }, [activePanel]);
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''} ${theme}`}>
@@ -31,17 +34,17 @@ export default function Navbar() {
         <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
           {navLinks.map((link) => (
             <li key={link.to}>
-              <Link
-                to={link.to}
-                smooth
-                duration={500}
-                offset={-80}
-                spy
-                activeClass="active"
-                onClick={() => setMenuOpen(false)}
+              <button
+                type="button"
+                className={activePanel === link.to ? 'active' : ''}
+                aria-current={activePanel === link.to ? 'page' : undefined}
+                onClick={() => {
+                  onNavigate(link.to);
+                  setMenuOpen(false);
+                }}
               >
                 {link.label}
-              </Link>
+              </button>
             </li>
           ))}
         </ul>

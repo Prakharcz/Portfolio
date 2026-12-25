@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-scroll';
 import { Mail, ArrowDown, GraduationCap } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { personalInfo, universityUrl } from '../data/portfolioData';
@@ -17,7 +16,7 @@ const fadeUp = {
   }),
 };
 
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   const { theme } = useTheme();
   const profileRef = useRef(null);
 
@@ -135,12 +134,12 @@ export default function Hero() {
             animate="visible"
             custom={5}
           >
-            <Link to="projects" smooth duration={500} offset={-80}>
-              <button className="accent-btn">View Projects</button>
-            </Link>
-            <Link to="contact" smooth duration={500} offset={-80}>
-              <button className="outline-btn">Contact Me</button>
-            </Link>
+            <button type="button" className="accent-btn" onClick={() => onNavigate('projects')}>
+              View Projects
+            </button>
+            <button type="button" className="outline-btn" onClick={() => onNavigate('contact')}>
+              Contact Me
+            </button>
           </motion.div>
 
           <motion.div
@@ -176,16 +175,17 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <motion.div
+      <motion.button
+        type="button"
         className="hero-scroll-hint"
+        aria-label="Go to About section"
+        onClick={() => onNavigate('about')}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
       >
-        <Link to="about" smooth duration={500} offset={-80}>
-          <ArrowDown size={20} className="bounce" />
-        </Link>
-      </motion.div>
+        <ArrowDown size={20} className="bounce" />
+      </motion.button>
     </section>
   );
 }

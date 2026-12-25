@@ -31,10 +31,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  height: 100%;
 }
 
 body {
+  height: 100%;
+  overflow: hidden;
   font-family: 'Inter', sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -56,7 +58,33 @@ body.light {
 main {
   position: relative;
   z-index: 1;
-  overflow-x: clip;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.panel-viewport {
+  position: relative;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel-viewport > section {
+  display: none;
+  min-height: 100dvh;
+}
+
+.panel-viewport.panel-hero > #hero {
+  display: flex;
+}
+
+.panel-viewport.panel-about > #about,
+.panel-viewport.panel-skills > #skills,
+.panel-viewport.panel-experience > #experience,
+.panel-viewport.panel-projects > #projects,
+.panel-viewport.panel-contact > #contact {
+  display: block;
 }
 
 a {
@@ -105,7 +133,7 @@ section {
   padding: 6rem 0;
 }
 
-main > section,
+.panel-viewport > section,
 .footer {
   position: relative;
   isolation: isolate;
@@ -118,8 +146,8 @@ main > section,
   overflow-x: clip;
 }
 
-main > section::before,
-main > section::after,
+.panel-viewport > section::before,
+.panel-viewport > section::after,
 .footer::before,
 .footer::after {
   content: '';
@@ -132,14 +160,14 @@ main > section::after,
   pointer-events: none;
 }
 
-main > section:not(.hero)::before,
+.panel-viewport > section:not(.hero)::before,
 .footer::before {
   top: 3rem;
   left: -15rem;
   background: radial-gradient(circle, var(--ambient-glow), transparent 68%);
 }
 
-main > section:not(.hero)::after,
+.panel-viewport > section:not(.hero)::after,
 .footer::after {
   right: -14rem;
   bottom: -4rem;
