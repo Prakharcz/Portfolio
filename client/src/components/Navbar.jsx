@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-scroll';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, Pipette } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
@@ -14,9 +14,10 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, accentColor, setAccentColor } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const accentInputRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -46,6 +47,23 @@ export default function Navbar() {
         </ul>
 
         <div className="navbar-actions">
+          <button
+            className="accent-picker-toggle"
+            onClick={() => accentInputRef.current?.click()}
+            aria-label="Choose accent color"
+            title="Choose accent color"
+          >
+            <Pipette size={20} />
+          </button>
+          <input
+            ref={accentInputRef}
+            className="accent-color-input"
+            type="color"
+            value={accentColor}
+            onChange={(event) => setAccentColor(event.target.value)}
+            aria-label="Accent color"
+            tabIndex={-1}
+          />
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>

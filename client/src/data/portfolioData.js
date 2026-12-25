@@ -1,3 +1,7 @@
+export const universityUrl = 'https://en.wikipedia.org/wiki/Harcourt_Butler_Technical_University';
+export const airForceSchoolUrl = 'https://www.afsmanauri.edu.in/';
+export const policeModernSchoolUrl = 'https://www.pms4bnpac.com/';
+
 export const personalInfo = {
   name: 'Prakhar Porwal',
   title: 'BS-MS Mathematics & Data Science',

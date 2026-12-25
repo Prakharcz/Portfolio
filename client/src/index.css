@@ -4,6 +4,10 @@
   --accent: #f5c518;
   --accent-dark: #d4a800;
   --accent-light: #ffd84d;
+  --accent-rgb: 245, 197, 24;
+  --accent-dark-rgb: 167, 134, 16;
+  --accent-light-rgb: 248, 212, 82;
+  --accent-foreground: #000000;
 
   --bg-dark: #0d0d0d;
   --bg-dark-2: #141414;
@@ -38,15 +42,15 @@ body {
 body.dark {
   background-color: var(--bg-dark);
   color: var(--text-dark-primary);
-  --ambient-glow: rgba(245, 197, 24, 0.16);
-  --ambient-glow-soft: rgba(245, 197, 24, 0.07);
+  --ambient-glow: rgba(var(--accent-rgb), 0.16);
+  --ambient-glow-soft: rgba(var(--accent-rgb), 0.07);
 }
 
 body.light {
   background-color: var(--bg-light);
   color: var(--text-light-primary);
-  --ambient-glow: rgba(212, 168, 0, 0.12);
-  --ambient-glow-soft: rgba(212, 168, 0, 0.05);
+  --ambient-glow: rgba(var(--accent-dark-rgb), 0.12);
+  --ambient-glow-soft: rgba(var(--accent-dark-rgb), 0.05);
 }
 
 main {
@@ -58,6 +62,16 @@ main {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+.university-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.university-link:hover {
+  color: var(--accent-dark);
 }
 
 ul {
@@ -147,7 +161,7 @@ main > section:not(.hero)::after,
 
 .accent-btn {
   background: var(--accent);
-  color: #000;
+  color: var(--accent-foreground);
   font-weight: 600;
   padding: 0.75rem 1.75rem;
   border-radius: 8px;
@@ -182,6 +196,6 @@ main > section:not(.hero)::after,
 
 .outline-btn:hover {
   background: var(--accent);
-  color: #000;
+  color: var(--accent-foreground);
   transform: translateY(-2px);
 }

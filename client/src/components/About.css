@@ -52,6 +52,10 @@
   border: 1px solid var(--border-dark);
 }
 
+.education-image-link {
+  display: block;
+}
+
 .about.light .education-image {
   border-color: var(--border-light);
 }

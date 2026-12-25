@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { Mail, ArrowDown } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, universityUrl } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import profileImage from '../assets/profile.png';
 import './Hero.css';
@@ -112,7 +112,10 @@ export default function Hero() {
             animate="visible"
             custom={3}
           >
-            📍 {personalInfo.university}
+            📍{' '}
+            <a className="university-link" href={universityUrl} target="_blank" rel="noopener noreferrer">
+              {personalInfo.university}
+            </a>
           </motion.p>
 
           <motion.p

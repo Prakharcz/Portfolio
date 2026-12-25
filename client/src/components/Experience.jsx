@@ -1,7 +1,7 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { experiences } from '../data/portfolioData';
+import { experiences, universityUrl } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import mathCertificate from '../assets/math-workshop-certificate.png';
 import gdgCertificate from '../assets/gdg-hackathon-certificate.png';
@@ -40,7 +40,23 @@ function ExperienceCard({ experience, image, index }) {
           <small>{experience.date}</small>
         </div>
         <h3>{experience.title}</h3>
-        <p>{experience.description}</p>
+        <p>
+          {experience.description
+            .split(/(HBTU|Harcourt Butler Technical University)/gi)
+            .map((part, partIndex) => (
+              /^(HBTU|Harcourt Butler Technical University)$/i.test(part) ? (
+                <a
+                  key={partIndex}
+                  className="university-link"
+                  href={universityUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {part}
+                </a>
+              ) : part
+            ))}
+        </p>
         <a
           className="experience-link"
           href={experience.link}

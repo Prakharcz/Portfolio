@@ -2,7 +2,13 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { GraduationCap, Code2, BarChart3 } from 'lucide-react';
-import { personalInfo, education } from '../data/portfolioData';
+import {
+  personalInfo,
+  education,
+  universityUrl,
+  airForceSchoolUrl,
+  policeModernSchoolUrl,
+} from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import hbtuCampus from '../assets/hbtu-campus.png';
 import policeModernSchool from '../assets/police-modern-school.png';
@@ -14,6 +20,12 @@ const highlights = [
   { icon: <BarChart3 size={24} />, label: 'Focus', value: 'Data Science & ML' },
   { icon: <Code2 size={24} />, label: 'Stack', value: 'Python, C++, MERN' },
 ];
+
+const educationLinks = {
+  [personalInfo.university]: universityUrl,
+  'Air Force School, Manauri': airForceSchoolUrl,
+  'Police Modern School, 4 BN PAC': policeModernSchoolUrl,
+};
 
 export default function About() {
   const { theme } = useTheme();
@@ -44,7 +56,11 @@ export default function About() {
             <p>{personalInfo.bio}</p>
             <p style={{ marginTop: '1rem', opacity: 0.75 }}>
               Currently pursuing my integrated degree at{' '}
-              <strong style={{ color: 'var(--accent)' }}>{personalInfo.university}</strong>, I
+              <strong>
+                <a className="university-link" href={universityUrl} target="_blank" rel="noopener noreferrer">
+                  {personalInfo.university}
+                </a>
+              </strong>, I
               combine strong mathematical foundations with practical programming skills to tackle
               data-driven challenges.
             </p>
@@ -95,30 +111,62 @@ export default function About() {
                 <GraduationCap size={20} style={{ color: 'var(--accent)' }} />
                 <div>
                   <h4>{edu.degree}</h4>
-                  <p>{edu.institution} · {edu.year}</p>
+                  <p>
+                    {educationLinks[edu.institution] ? (
+                      <a className="university-link" href={educationLinks[edu.institution]} target="_blank" rel="noopener noreferrer">
+                        {edu.institution}
+                      </a>
+                    ) : edu.institution}
+                    {' · '}
+                    {edu.year}
+                  </p>
                   <small>{edu.description}</small>
                 </div>
               </div>
               {i === 0 && (
-                <img
-                  className="education-image"
-                  src={hbtuCampus}
-                  alt="Harcourt Butler Technical University campus"
-                />
+                <a
+                  className="education-image-link"
+                  href={universityUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Harcourt Butler Technical University"
+                >
+                  <img
+                    className="education-image"
+                    src={hbtuCampus}
+                    alt="Harcourt Butler Technical University campus"
+                  />
+                </a>
               )}
               {i === 2 && (
-                <img
-                  className="education-image"
-                  src={policeModernSchool}
-                  alt="Police Modern School campus"
-                />
+                <a
+                  className="education-image-link"
+                  href={policeModernSchoolUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Police Modern School, 4 BN PAC"
+                >
+                  <img
+                    className="education-image"
+                    src={policeModernSchool}
+                    alt="Police Modern School campus"
+                  />
+                </a>
               )}
               {i === 1 && (
-                <img
-                  className="education-image"
-                  src={airForceSchool}
-                  alt="Air Force School Manauri campus"
-                />
+                <a
+                  className="education-image-link"
+                  href={airForceSchoolUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Air Force School Manauri"
+                >
+                  <img
+                    className="education-image"
+                    src={airForceSchool}
+                    alt="Air Force School Manauri campus"
+                  />
+                </a>
               )}
             </div>
           ))}

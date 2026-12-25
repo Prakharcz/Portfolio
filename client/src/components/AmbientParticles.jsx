@@ -132,7 +132,10 @@ export default function AmbientParticles() {
 
     const drawFrame = (time) => {
       const isLight = document.body.classList.contains('light');
-      const color = isLight ? '165, 110, 0' : '255, 205, 24';
+      const colorVariable = isLight ? '--accent-dark-rgb' : '--accent-light-rgb';
+      const color = getComputedStyle(document.documentElement)
+        .getPropertyValue(colorVariable)
+        .trim();
       context.clearRect(0, 0, width, height);
       context.lineWidth = 1.5;
 

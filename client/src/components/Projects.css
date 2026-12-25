@@ -37,11 +37,11 @@
 
 .project-card:hover {
   border-color: var(--accent) !important;
-  box-shadow: 0 8px 30px rgba(245, 197, 24, 0.12) !important;
+  box-shadow: 0 8px 30px rgba(var(--accent-rgb), 0.12) !important;
 }
 
 .project-card.featured {
-  border-color: rgba(245, 197, 24, 0.3) !important;
+  border-color: rgba(var(--accent-rgb), 0.3) !important;
 }
 
 .project-image {
@@ -110,7 +110,7 @@
   padding: 0.35rem 0.75rem;
   border-radius: 100px;
   background: var(--accent);
-  color: #000;
-  border: 1px solid rgba(245, 197, 24, 0.25);
+  color: var(--accent-foreground);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
   font-weight: 500;
 }
