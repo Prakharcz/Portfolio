@@ -1,0 +1,85 @@
+.skills.dark {
+  background: var(--bg-dark);
+}
+
+.skills.light {
+  background: var(--bg-light);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-group {
+  padding: 1.75rem;
+  border-radius: 14px;
+  border: 1px solid;
+}
+
+.skill-group.dark {
+  background: var(--bg-dark-2);
+  border-color: var(--border-dark);
+}
+
+.skill-group.light {
+  background: var(--bg-light-2);
+  border-color: var(--border-light);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.skill-category {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-tag {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  font-weight: 500;
+  cursor: default;
+  border: 1px solid;
+  transition: all 0.2s;
+}
+
+.skill-tag.dark {
+  background: var(--bg-dark-3);
+  border-color: var(--border-dark);
+  color: var(--text-dark-primary);
+}
+
+.skill-tag.light {
+  background: var(--bg-light-3);
+  border-color: var(--border-light);
+  color: var(--text-light-primary);
+}
+
+.skill-tag:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: rgba(245, 197, 24, 0.08) !important;
+}
