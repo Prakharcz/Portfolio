@@ -36,7 +36,18 @@ function ExperienceCard({ experience, image, index }) {
       />
       <div className="experience-content">
         <div className="experience-meta">
-          <span>{experience.type}</span>
+          {experience.type === 'AWS Student Builders' ? (
+            <a
+              className="experience-type-link"
+              href="https://aws-sbg-hbtu.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {experience.type}
+            </a>
+          ) : (
+            <span>{experience.type}</span>
+          )}
           <small>{experience.date}</small>
         </div>
         <h3>{experience.title}</h3>

@@ -67,6 +67,20 @@
   letter-spacing: 0.6px;
 }
 
+.experience-type-link {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  transition: opacity 0.2s;
+}
+
+.experience-type-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
 .experience-meta small {
   opacity: 0.55;
   font-size: 0.78rem;
