@@ -9,7 +9,7 @@
 }
 
 .navbar.scrolled.dark {
-  background: rgba(13, 13, 13, 0.92);
+  background: var(--bg-dark);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-dark);
   padding: 0.9rem 0;
@@ -17,7 +17,7 @@
 }
 
 .navbar.scrolled.light {
-  background: rgba(250, 250, 250, 0.92);
+  background: var(--bg-light);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
   padding: 0.9rem 0;

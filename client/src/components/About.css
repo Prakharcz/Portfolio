@@ -1,9 +1,9 @@
 .about.dark {
-  background: var(--bg-dark-2);
+  background: rgba(20, 20, 20, 0.3);
 }
 
 .about.light {
-  background: var(--bg-light-3);
+  background: rgba(240, 240, 240, 0.3);
 }
 
 .about-grid {
@@ -146,7 +146,6 @@
 
 .highlight-card--accent {
   border-color: var(--accent) !important;
-  background: rgba(245, 197, 24, 0.05) !important;
 }
 
 @media (max-width: 900px) {

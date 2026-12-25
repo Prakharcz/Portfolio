@@ -1,9 +1,9 @@
 .contact.dark {
-  background: var(--bg-dark);
+  background: rgba(13, 13, 13, 0.3);
 }
 
 .contact.light {
-  background: var(--bg-light);
+  background: rgba(250, 250, 250, 0.3);
 }
 
 .contact-grid {
@@ -190,15 +190,29 @@
 }
 
 .form-status.success {
-  background: rgba(34, 197, 94, 0.1);
   color: #22c55e;
   border: 1px solid rgba(34, 197, 94, 0.25);
 }
 
 .form-status.error {
-  background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
   border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+body.dark .form-status.success {
+  background: #14532d;
+}
+
+body.light .form-status.success {
+  background: #dcfce7;
+}
+
+body.dark .form-status.error {
+  background: #7f1d1d;
+}
+
+body.light .form-status.error {
+  background: #fee2e2;
 }
 
 button[disabled] {

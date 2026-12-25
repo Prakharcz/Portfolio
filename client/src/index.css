@@ -38,11 +38,20 @@ body {
 body.dark {
   background-color: var(--bg-dark);
   color: var(--text-dark-primary);
+  --ambient-glow: rgba(245, 197, 24, 0.16);
+  --ambient-glow-soft: rgba(245, 197, 24, 0.07);
 }
 
 body.light {
   background-color: var(--bg-light);
   color: var(--text-light-primary);
+  --ambient-glow: rgba(212, 168, 0, 0.12);
+  --ambient-glow-soft: rgba(212, 168, 0, 0.05);
+}
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -79,6 +88,46 @@ ul {
 
 section {
   padding: 6rem 0;
+}
+
+main > section,
+.footer {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.footer {
+  z-index: 1;
+}
+
+main > section::before,
+main > section::after,
+.footer::before,
+.footer::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: clamp(18rem, 36vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+main > section:not(.hero)::before,
+.footer::before {
+  top: 3rem;
+  left: -15rem;
+  background: radial-gradient(circle, var(--ambient-glow), transparent 68%);
+}
+
+main > section:not(.hero)::after,
+.footer::after {
+  right: -14rem;
+  bottom: -4rem;
+  background: radial-gradient(circle, var(--ambient-glow-soft), transparent 68%);
 }
 
 ::-webkit-scrollbar {

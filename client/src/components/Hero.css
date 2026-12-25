@@ -11,6 +11,7 @@
 .hero-bg-grid {
   position: absolute;
   inset: 0;
+  filter: blur(1px);
   background-image: radial-gradient(circle at 1px 1px, rgba(245, 197, 24, 0.07) 1px, transparent 0);
   background-size: 40px 40px;
   pointer-events: none;
@@ -39,6 +40,20 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.6rem;
+  padding: 1.5rem;
+  border: 1px solid;
+  border-radius: 16px;
+}
+
+.hero.dark .hero-text {
+  background: var(--bg-dark-2);
+  border-color: var(--border-dark);
+}
+
+.hero.light .hero-text {
+  background: var(--bg-light-2);
+  border-color: var(--border-light);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 .hero-profile {

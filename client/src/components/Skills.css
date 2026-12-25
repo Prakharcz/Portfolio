@@ -1,9 +1,9 @@
 .skills.dark {
-  background: var(--bg-dark);
+  background: rgba(13, 13, 13, 0.3);
 }
 
 .skills.light {
-  background: var(--bg-light);
+  background: rgba(250, 250, 250, 0.3);
 }
 
 .skills-grid {
@@ -81,5 +81,4 @@
 .skill-tag:hover {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
-  background: rgba(245, 197, 24, 0.08) !important;
 }
