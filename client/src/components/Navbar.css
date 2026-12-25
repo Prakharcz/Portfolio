@@ -47,6 +47,15 @@
   justify-content: space-between;
 }
 
+.navbar.intro-active .navbar-container {
+  justify-content: flex-end;
+}
+
+.navbar.intro-active .navbar-links,
+.navbar.intro-active .menu-toggle {
+  display: none;
+}
+
 .navbar-links {
   display: flex;
   gap: 2.5rem;

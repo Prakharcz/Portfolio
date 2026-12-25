@@ -29,7 +29,9 @@ export default function Navbar({ activePanel, onNavigate }) {
   }, [activePanel]);
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''} ${theme}`}>
+    <nav
+      className={`navbar ${scrolled ? 'scrolled' : ''} ${theme} ${activePanel === 'intro' ? 'intro-active' : ''}`}
+    >
       <div className="navbar-container">
         <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
           {navLinks.map((link) => (
