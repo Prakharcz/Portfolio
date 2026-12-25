@@ -138,8 +138,8 @@ section {
 .footer {
   position: relative;
   isolation: isolate;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 
 .footer {

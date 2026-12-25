@@ -21,6 +21,11 @@ const hoverableSelector = [
 ].join(', ');
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const mixRgb = (rgb, target, amount) => (
+  rgb.split(',').map((channel) => (
+    Math.round(Number(channel.trim()) * (1 - amount) + target * amount)
+  )).join(', ')
+);
 
 export default function AmbientParticles() {
   const canvasRef = useRef(null);
@@ -37,6 +42,7 @@ export default function AmbientParticles() {
     let rodForms = [];
     let animationFrame = 0;
     let lastDriftChange = 0;
+    let nextFormDriftChange = 0;
     let hoveredElement = null;
     let selectionRange = null;
     const pointer = { x: 0, y: 0, active: false };
@@ -88,13 +94,14 @@ export default function AmbientParticles() {
       rodForms = Array.from({ length: rodCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.07,
-        vy: (Math.random() - 0.5) * 0.06,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.36,
         angle: Math.random() * Math.PI,
-        spin: (Math.random() - 0.5) * 0.00035,
-        length: clamp(width * (0.12 + Math.random() * 0.1), 130, 270),
-        rodWidth: 18 + Math.random() * 13,
-        sphereRadius: 28 + Math.random() * 16,
+        spin: (Math.random() - 0.5) * 0.0008,
+        length: clamp(width * (0.16 + Math.random() * 0.12), 150, 300),
+        rodWidth: 30 + Math.random() * 16,
+        sphereRadius: 34 + Math.random() * 18,
+        colorIndex: Math.floor(Math.random() * 3),
       }));
     };
 
@@ -170,7 +177,7 @@ export default function AmbientParticles() {
       context.restore();
     };
 
-    const drawSphere = (particle, color, isLight, opacity = 1) => {
+    const drawSphere = (particle, color, isLight, opacity = 1, glossy = false) => {
       const sphere = context.createRadialGradient(
         particle.x - particle.radius * 0.35,
         particle.y - particle.radius * 0.4,
@@ -179,9 +186,17 @@ export default function AmbientParticles() {
         particle.y,
         particle.radius,
       );
-      sphere.addColorStop(0, `rgba(255, 249, 218, ${(isLight ? 0.9 : 0.95) * opacity})`);
-      sphere.addColorStop(0.25, `rgba(${color}, ${0.95 * opacity})`);
-      sphere.addColorStop(1, `rgba(${color}, ${(isLight ? 0.35 : 0.5) * opacity})`);
+      if (glossy) {
+        sphere.addColorStop(0, `rgba(255, 255, 255, ${0.96 * opacity})`);
+        sphere.addColorStop(0.16, `rgba(223, 247, 255, ${0.88 * opacity})`);
+        sphere.addColorStop(0.42, `rgba(${color}, ${0.78 * opacity})`);
+        sphere.addColorStop(0.78, `rgba(${color}, ${0.58 * opacity})`);
+        sphere.addColorStop(1, `rgba(${color}, ${0.3 * opacity})`);
+      } else {
+        sphere.addColorStop(0, `rgba(255, 249, 218, ${(isLight ? 0.9 : 0.95) * opacity})`);
+        sphere.addColorStop(0.25, `rgba(${color}, ${0.95 * opacity})`);
+        sphere.addColorStop(1, `rgba(${color}, ${(isLight ? 0.35 : 0.5) * opacity})`);
+      }
 
       context.beginPath();
       context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
@@ -190,12 +205,29 @@ export default function AmbientParticles() {
       context.shadowColor = `rgba(${color}, ${(isLight ? 0.28 : 0.42) * opacity})`;
       context.fill();
       context.shadowBlur = 0;
-      context.lineWidth = 0.8;
-      context.strokeStyle = `rgba(${color}, ${(isLight ? 0.35 : 0.55) * opacity})`;
+      context.lineWidth = glossy ? 1.4 : 0.8;
+      context.strokeStyle = glossy
+        ? `rgba(255, 255, 255, ${0.48 * opacity})`
+        : `rgba(${color}, ${(isLight ? 0.35 : 0.55) * opacity})`;
       context.stroke();
+
+      if (glossy) {
+        context.save();
+        context.translate(
+          particle.x - particle.radius * 0.32,
+          particle.y - particle.radius * 0.38,
+        );
+        context.rotate(-0.45);
+        context.scale(1.7, 0.55);
+        context.beginPath();
+        context.arc(0, 0, particle.radius * 0.32, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, ${0.52 * opacity})`;
+        context.fill();
+        context.restore();
+      }
     };
 
-    const drawRodForm = (form, color, isLight) => {
+    const drawRodForm = (form, isLight, color) => {
       const halfLength = form.length / 2;
       const from = {
         x: form.x - Math.cos(form.angle) * halfLength,
@@ -205,32 +237,71 @@ export default function AmbientParticles() {
         x: form.x + Math.cos(form.angle) * halfLength,
         y: form.y + Math.sin(form.angle) * halfLength,
       };
-      const rodGradient = context.createLinearGradient(from.x, from.y, to.x, to.y);
-      rodGradient.addColorStop(0, `rgba(${color}, ${isLight ? 0.16 : 0.24})`);
-      rodGradient.addColorStop(0.5, `rgba(${color}, ${isLight ? 0.27 : 0.36})`);
-      rodGradient.addColorStop(1, `rgba(${color}, ${isLight ? 0.16 : 0.24})`);
+      const perpendicularX = -Math.sin(form.angle);
+      const perpendicularY = Math.cos(form.angle);
+      const tubeGradient = context.createLinearGradient(
+        form.x - perpendicularX * form.rodWidth * 0.5,
+        form.y - perpendicularY * form.rodWidth * 0.5,
+        form.x + perpendicularX * form.rodWidth * 0.5,
+        form.y + perpendicularY * form.rodWidth * 0.5,
+      );
+      tubeGradient.addColorStop(0, `rgba(${color}, 0.3)`);
+      tubeGradient.addColorStop(0.18, `rgba(${color}, 0.8)`);
+      tubeGradient.addColorStop(0.43, 'rgba(255, 255, 255, 0.58)');
+      tubeGradient.addColorStop(0.62, `rgba(${color}, 0.88)`);
+      tubeGradient.addColorStop(1, `rgba(${color}, 0.38)`);
 
       context.save();
       context.lineCap = 'round';
-      context.lineWidth = form.rodWidth;
-      context.strokeStyle = rodGradient;
-      context.shadowBlur = 22;
-      context.shadowColor = `rgba(${color}, ${isLight ? 0.16 : 0.24})`;
+      const hazeRadius = form.length * 0.72;
+      const haze = context.createRadialGradient(
+        form.x,
+        form.y,
+        form.sphereRadius,
+        form.x,
+        form.y,
+        hazeRadius,
+      );
+      haze.addColorStop(0, `rgba(${color}, ${isLight ? 0.1 : 0.08})`);
+      haze.addColorStop(1, `rgba(${color}, 0)`);
+      context.fillStyle = haze;
+      context.fillRect(
+        form.x - hazeRadius,
+        form.y - hazeRadius,
+        hazeRadius * 2,
+        hazeRadius * 2,
+      );
+
+      context.lineWidth = form.rodWidth + 4;
+      context.strokeStyle = `rgba(${color}, ${isLight ? 0.32 : 0.42})`;
+      context.shadowBlur = 24;
+      context.shadowColor = `rgba(${color}, 0.3)`;
       context.beginPath();
       context.moveTo(from.x, from.y);
       context.lineTo(to.x, to.y);
       context.stroke();
       context.shadowBlur = 0;
-      context.lineWidth = Math.max(2, form.rodWidth * 0.14);
-      context.strokeStyle = `rgba(255, 247, 215, ${isLight ? 0.2 : 0.28})`;
+      context.lineWidth = form.rodWidth;
+      context.strokeStyle = tubeGradient;
+      context.stroke();
+
+      const highlightOffset = form.rodWidth * 0.23;
+      context.lineWidth = Math.max(2, form.rodWidth * 0.08);
+      context.strokeStyle = 'rgba(255, 255, 255, 0.58)';
       context.beginPath();
-      context.moveTo(from.x, from.y);
-      context.lineTo(to.x, to.y);
+      context.moveTo(
+        from.x - perpendicularX * highlightOffset,
+        from.y - perpendicularY * highlightOffset,
+      );
+      context.lineTo(
+        to.x - perpendicularX * highlightOffset,
+        to.y - perpendicularY * highlightOffset,
+      );
       context.stroke();
       context.restore();
 
-      drawSphere({ ...from, radius: form.sphereRadius }, color, isLight, 0.78);
-      drawSphere({ ...to, radius: form.sphereRadius }, color, isLight, 0.78);
+      drawSphere({ ...from, radius: form.sphereRadius }, color, isLight, 0.9, true);
+      drawSphere({ ...to, radius: form.sphereRadius }, color, isLight, 0.9, true);
     };
 
     const drawFrame = (time) => {
@@ -239,7 +310,24 @@ export default function AmbientParticles() {
       const color = getComputedStyle(document.documentElement)
         .getPropertyValue(colorVariable)
         .trim();
+      const accentColor = getComputedStyle(document.documentElement)
+        .getPropertyValue('--accent-rgb')
+        .trim();
+      const formColors = [
+        accentColor,
+        mixRgb(accentColor, 255, 0.38),
+        mixRgb(accentColor, 0, 0.24),
+      ];
       context.clearRect(0, 0, width, height);
+
+      if (!reducedMotion && time > nextFormDriftChange) {
+        rodForms.forEach((form) => {
+          form.vx = clamp(form.vx + (Math.random() - 0.5) * 0.14, -0.55, 0.55);
+          form.vy = clamp(form.vy + (Math.random() - 0.5) * 0.12, -0.45, 0.45);
+          form.spin = clamp(form.spin + (Math.random() - 0.5) * 0.0008, -0.0016, 0.0016);
+        });
+        nextFormDriftChange = time + 700 + Math.random() * 1000;
+      }
 
       rodForms.forEach((form) => {
         if (reducedMotion) return;
@@ -262,7 +350,7 @@ export default function AmbientParticles() {
         lastDriftChange = time;
       }
 
-      rodForms.forEach((form) => drawRodForm(form, color, isLight));
+      rodForms.forEach((form) => drawRodForm(form, isLight, formColors[form.colorIndex]));
 
       particles.forEach((particle) => {
         if (!reducedMotion) {
