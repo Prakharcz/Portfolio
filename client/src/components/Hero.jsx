@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, ArrowDown, GraduationCap } from 'lucide-react';
+import { Mail, GraduationCap } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { personalInfo, universityUrl } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
@@ -175,17 +175,6 @@ export default function Hero({ onNavigate }) {
         </motion.div>
       </div>
 
-      <motion.button
-        type="button"
-        className="hero-scroll-hint"
-        aria-label="Go to About section"
-        onClick={() => onNavigate('about')}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-      >
-        <ArrowDown size={20} className="bounce" />
-      </motion.button>
     </section>
   );
 }

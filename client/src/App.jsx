@@ -53,7 +53,7 @@ export default function App() {
           <Experience />
           <Projects />
           <Contact />
-          <Footer />
+          {activePanel !== 'hero' && <Footer />}
         </div>
       </main>
     </ThemeProvider>
