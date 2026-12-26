@@ -23,18 +23,32 @@ const hoverableSelector = [
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const logoTypes = [
-  { type: 'code', label: '</>' },
+  { type: 'python', label: 'PY' },
+  { type: 'code', label: 'C++' },
+  { type: 'database', label: 'SQL' },
+  { type: 'mongodb', label: 'MDB' },
   { type: 'data', label: 'DATA' },
   { type: 'binary', label: '0101' },
   { type: 'chip', label: 'AI' },
-  { type: 'database', label: 'SQL' },
-  { type: 'python', label: 'PY' },
   { type: 'chart', label: 'ML' },
   { type: 'network', label: 'NET' },
   { type: 'neural', label: 'NN' },
   { type: 'git', label: 'GIT' },
   { type: 'cloud', label: 'API' },
   { type: 'stats', label: 'DS' },
+  { type: 'javascript', label: 'JS' },
+  { type: 'pandas', label: 'PAND' },
+  { type: 'numpy', label: 'NP' },
+  { type: 'tensorflow', label: 'TENS' },
+  { type: 'pytorch', label: 'TORCH' },
+  { type: 'react', label: 'REACT' },
+  { type: 'node', label: 'NODE' },
+  { type: 'html', label: 'HTML' },
+  { type: 'linux', label: 'LINUX' },
+  { type: 'docker', label: 'DOCK' },
+  { type: 'postgres', label: 'PG' },
+  { type: 'redis', label: 'REDIS' },
+  { type: 'r', label: 'R' },
 ];
 
 export default function AmbientParticles() {
@@ -90,20 +104,26 @@ export default function AmbientParticles() {
       canvas.height = Math.ceil(height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-      const logoCount = clamp(Math.round(width / 150), 8, 12);
+      const logoCount = clamp(Math.round(width / 62), 16, 32);
+      const columns = Math.ceil(Math.sqrt(logoCount * (width / height)));
+      const rows = Math.ceil(logoCount / columns);
       logos = Array.from({ length: logoCount }, (_, index) => {
         const lane = index % 2 === 0 ? 1 : -1;
         const template = logoTypes[index % logoTypes.length];
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        const cellWidth = width / columns;
+        const cellHeight = height / rows;
         return {
           ...template,
-          x: width * (0.08 + ((index * 0.19) % 0.82)),
-          y: height * (0.12 + ((index * 0.21) % 0.76)),
+          x: (column + 0.3 + Math.random() * 0.4) * cellWidth,
+          y: (row + 0.3 + Math.random() * 0.4) * cellHeight,
           vx: lane * (0.08 + Math.random() * 0.12),
           vy: (Math.random() - 0.5) * 0.12,
           angle: (Math.random() - 0.5) * 0.16,
           spin: (Math.random() - 0.5) * 0.00018,
           phase: Math.random() * Math.PI * 2,
-          size: clamp(width * 0.045, 48, 72),
+          size: clamp(Math.min(cellWidth, cellHeight) * 0.62, 38, 54),
         };
       });
 
@@ -217,6 +237,10 @@ export default function AmbientParticles() {
 
       if (logo.type === 'database') {
         drawDatabase(0, 0, size, accentRgb, isLight);
+        context.font = `700 ${Math.round(size * 0.15)}px "Space Grotesk", sans-serif`;
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText(logo.label, 0, size * 0.37);
       } else if (logo.type === 'chip') {
         context.strokeRect(-size * 0.25, -size * 0.25, size * 0.5, size * 0.5);
         context.lineWidth = 1.4;

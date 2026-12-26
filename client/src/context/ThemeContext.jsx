@@ -24,7 +24,7 @@ const getAccentForeground = (hex) => {
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio-theme') || 'light';
+    return localStorage.getItem('portfolio-theme') || 'dark';
   });
   const [accentColor, setAccentColor] = useState(() => {
     const savedAccent = localStorage.getItem('portfolio-accent');
